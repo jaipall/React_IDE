@@ -1,44 +1,56 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { ChevronDown, ChevronRight, Plus, Trash2, Edit2 } from "lucide-react"
+import { useState } from "react";
+import { ChevronDown, ChevronRight, Plus, Trash2, Edit2 } from "lucide-react";
 
-export default function FileManager({ files, selectedFile, onSelectFile, onAddFile, onDeleteFile, onRenameFile }) {
-  const [expandedFolders, setExpandedFolders] = useState({ src: true, public: true })
-  const [renamingFile, setRenamingFile] = useState(null)
-  const [newFileName, setNewFileName] = useState("")
+export default function FileManager({
+  files,
+  selectedFile,
+  onSelectFile,
+  onAddFile,
+  onDeleteFile,
+  onRenameFile,
+}) {
+  const [expandedFolders, setExpandedFolders] = useState({
+    src: true,
+    public: true,
+  });
+  const [renamingFile, setRenamingFile] = useState(null);
+  const [newFileName, setNewFileName] = useState("");
 
-  const fileList = Object.keys(files)
-  const srcFiles = fileList.filter((f) => !f.includes("/"))
-  const publicFiles = fileList.filter((f) => f.includes("/"))
+  const fileList = Object.keys(files);
+  const srcFiles = fileList.filter((f) => !f.includes("/"));
+  const publicFiles = fileList.filter((f) => f.includes("/"));
 
   const toggleFolder = (folder) => {
     setExpandedFolders((prev) => ({
       ...prev,
       [folder]: !prev[folder],
-    }))
-  }
+    }));
+  };
 
   const handleAddFile = () => {
-    const filename = prompt("Enter filename:")
+    const filename = prompt("Enter filename:");
     if (filename) {
-      onAddFile(filename, "")
+      onAddFile(filename, "");
     }
-  }
+  };
 
   const handleRename = (oldName) => {
     if (newFileName && newFileName !== oldName) {
-      onRenameFile(oldName, newFileName)
+      onRenameFile(oldName, newFileName);
     }
-    setRenamingFile(null)
-    setNewFileName("")
-  }
+    setRenamingFile(null);
+    setNewFileName("");
+  };
 
   const renderFileItem = (filename) => (
     <div
       key={filename}
       className={`flex items-center justify-between px-3 py-2 cursor-pointer rounded transition ${
-        selectedFile === filename ? "bg-[#334155] text-[#00C6FF]" : "hover:bg-[#1e293b]"
+        selectedFile === filename
+          ? "bg-[#334155] text-[#00C6FF]"
+          : "hover:bg-[#1e293b]"
       }`}
       onClick={() => onSelectFile(filename)}
     >
@@ -51,8 +63,8 @@ export default function FileManager({ files, selectedFile, onSelectFile, onAddFi
             onChange={(e) => setNewFileName(e.target.value)}
             onBlur={() => handleRename(filename)}
             onKeyDown={(e) => {
-              if (e.key === "Enter") handleRename(filename)
-              if (e.key === "Escape") setRenamingFile(null)
+              if (e.key === "Enter") handleRename(filename);
+              if (e.key === "Escape") setRenamingFile(null);
             }}
             className="bg-[#0f172a] border border-[#334155] rounded px-2 py-1 text-sm flex-1"
             onClick={(e) => e.stopPropagation()}
@@ -65,9 +77,9 @@ export default function FileManager({ files, selectedFile, onSelectFile, onAddFi
         <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition">
           <button
             onClick={(e) => {
-              e.stopPropagation()
-              setRenamingFile(filename)
-              setNewFileName(filename)
+              e.stopPropagation();
+              setRenamingFile(filename);
+              setNewFileName(filename);
             }}
             className="p-1 hover:bg-[#334155] rounded"
           >
@@ -75,8 +87,8 @@ export default function FileManager({ files, selectedFile, onSelectFile, onAddFi
           </button>
           <button
             onClick={(e) => {
-              e.stopPropagation()
-              onDeleteFile(filename)
+              e.stopPropagation();
+              onDeleteFile(filename);
             }}
             className="p-1 hover:bg-red-900 rounded"
           >
@@ -85,7 +97,7 @@ export default function FileManager({ files, selectedFile, onSelectFile, onAddFi
         </div>
       )}
     </div>
-  )
+  );
 
   return (
     <aside className="w-64 bg-[#1e293b] border-r border-[#334155] overflow-y-auto flex flex-col">
@@ -105,21 +117,33 @@ export default function FileManager({ files, selectedFile, onSelectFile, onAddFi
             className="flex items-center gap-2 px-3 py-2 cursor-pointer hover:bg-[#334155] rounded transition"
             onClick={() => toggleFolder("src")}
           >
-            {expandedFolders.src ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
+            {expandedFolders.src ? (
+              <ChevronDown size={16} />
+            ) : (
+              <ChevronRight size={16} />
+            )}
             <span className="font-medium text-sm">src</span>
           </div>
-          {expandedFolders.src && <div className="pl-4">{srcFiles.map(renderFileItem)}</div>}
+          {expandedFolders.src && (
+            <div className="pl-4">{srcFiles.map(renderFileItem)}</div>
+          )}
 
           <div
             className="flex items-center gap-2 px-3 py-2 cursor-pointer hover:bg-[#334155] rounded transition mt-2"
             onClick={() => toggleFolder("public")}
           >
-            {expandedFolders.public ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
+            {expandedFolders.public ? (
+              <ChevronDown size={16} />
+            ) : (
+              <ChevronRight size={16} />
+            )}
             <span className="font-medium text-sm">public</span>
           </div>
-          {expandedFolders.public && <div className="pl-4">{publicFiles.map(renderFileItem)}</div>}
+          {expandedFolders.public && (
+            <div className="pl-4">{publicFiles.map(renderFileItem)}</div>
+          )}
         </div>
       </div>
     </aside>
-  )
+  );
 }

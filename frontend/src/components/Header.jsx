@@ -1,6 +1,6 @@
-"use client"
+"use client";
 
-import { Menu, Share2, LogIn } from "lucide-react"
+import { Menu, Share2, LogIn } from "lucide-react";
 
 export default function Header({ onOpenProjects, currentProject }) {
   return (
@@ -11,7 +11,9 @@ export default function Header({ onOpenProjects, currentProject }) {
         </button>
         <div>
           <h1 className="text-xl font-bold text-[#00C6FF]">CipherStudio</h1>
-          {currentProject && <p className="text-sm text-[#94a3b8]">{currentProject}</p>}
+          {currentProject && (
+            <p className="text-sm text-[#94a3b8]">{currentProject}</p>
+          )}
         </div>
       </div>
 
@@ -30,5 +32,5 @@ export default function Header({ onOpenProjects, currentProject }) {
         </button>
       </div>
     </header>
-  )
+  );
 }

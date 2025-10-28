@@ -1,8 +1,8 @@
-"use client"
+"use client";
 
-import { X, Trash2, Plus } from "lucide-react"
-import { useState } from "react"
-import { api } from "../services/api"
+import { X, Trash2, Plus } from "lucide-react";
+import { useState } from "react";
+import { api } from "../services/api";
 
 export default function ProjectManager({
   isOpen,
@@ -12,14 +12,14 @@ export default function ProjectManager({
   onDeleteProject,
   currentProjectId,
 }) {
-  const [newProjectName, setNewProjectName] = useState("")
-  const [isCreating, setIsCreating] = useState(false)
+  const [newProjectName, setNewProjectName] = useState("");
+  const [isCreating, setIsCreating] = useState(false);
 
   const handleCreateProject = async () => {
-    if (!newProjectName.trim()) return
+    if (!newProjectName.trim()) return;
 
     try {
-      setIsCreating(true)
+      setIsCreating(true);
       const newProject = await api.createProject({
         name: newProjectName,
         description: "",
@@ -33,17 +33,17 @@ export default function ProjectManager({
   )
 }`,
         },
-      })
-      onProjectSelect(newProject)
-      setNewProjectName("")
+      });
+      onProjectSelect(newProject);
+      setNewProjectName("");
     } catch (error) {
-      console.error("Error creating project:", error)
+      console.error("Error creating project:", error);
     } finally {
-      setIsCreating(false)
+      setIsCreating(false);
     }
-  }
+  };
 
-  if (!isOpen) return null
+  if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
@@ -65,19 +65,21 @@ export default function ProjectManager({
                   : "bg-[#0f172a] border-[#334155] hover:border-[#475569]"
               }`}
               onClick={() => {
-                onProjectSelect(project)
-                onClose()
+                onProjectSelect(project);
+                onClose();
               }}
             >
               <div className="flex items-center justify-between">
                 <div className="flex-1">
                   <p className="font-medium">{project.name}</p>
-                  <p className="text-xs text-[#94a3b8]">{Object.keys(project.files || {}).length} files</p>
+                  <p className="text-xs text-[#94a3b8]">
+                    {Object.keys(project.files || {}).length} files
+                  </p>
                 </div>
                 <button
                   onClick={(e) => {
-                    e.stopPropagation()
-                    onDeleteProject(project._id)
+                    e.stopPropagation();
+                    onDeleteProject(project._id);
                   }}
                   className="p-1 hover:bg-red-900 rounded transition"
                 >
@@ -95,7 +97,7 @@ export default function ProjectManager({
               value={newProjectName}
               onChange={(e) => setNewProjectName(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === "Enter") handleCreateProject()
+                if (e.key === "Enter") handleCreateProject();
               }}
               placeholder="New project name..."
               className="flex-1 bg-[#0f172a] border border-[#334155] rounded px-3 py-2 text-sm focus:outline-none focus:border-[#00C6FF]"
@@ -111,5 +113,5 @@ export default function ProjectManager({
         </div>
       </div>
     </div>
-  )
+  );
 }

@@ -1,12 +1,12 @@
-"use client"
+"use client";
 
-import { useEffect, useRef } from "react"
+import { useEffect, useRef } from "react";
 
 export default function Preview({ code }) {
-  const iframeRef = useRef(null)
+  const iframeRef = useRef(null);
 
   useEffect(() => {
-    if (!iframeRef.current) return
+    if (!iframeRef.current) return;
 
     const html = `
       <!DOCTYPE html>
@@ -31,10 +31,10 @@ export default function Preview({ code }) {
           </script>
         </body>
       </html>
-    `
+    `;
 
-    iframeRef.current.srcDoc = html
-  }, [code])
+    iframeRef.current.srcDoc = html;
+  }, [code]);
 
   return (
     <div className="flex-1 flex flex-col bg-[#0f172a] border-l border-[#334155]">
@@ -43,5 +43,5 @@ export default function Preview({ code }) {
       </div>
       <iframe ref={iframeRef} className="flex-1 border-0" title="preview" />
     </div>
-  )
+  );
 }
